@@ -1,17 +1,18 @@
 package com.huddleup.Model;
 
 import jakarta.persistence.Column;
-import lombok.Getter;
-import lombok.Setter;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 
-@Getter
-@Setter
 public class Auditable {
-    @Column(nullable = false, updatable = false)
-    private Instant createdAt = Instant.now();
 
-    @Column(nullable = false)
-    private Instant updated = Instant.now();
+    @CreatedDate
+    @Column(name = "created_at", updatable = false, nullable = false)
+    private LocalDateTime createdAt;
+
+    @LastModifiedDate
+    @Column(name = "updated_at", nullable = false)
+    private LocalDateTime updatedAt;
 }
