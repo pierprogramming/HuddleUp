@@ -27,7 +27,7 @@ public class User {
     @Column(name = "id", updatable = false, nullable = false)
     private UUID id;
 
-    @Column(name = "fistName", nullable = false)
+    @Column(name = "firstName", nullable = false)
     private String firstName;
 
     @Column(name = "lastName")

@@ -6,5 +6,5 @@ import com.huddleup.Model.entities.Booking;
 import java.util.UUID;
 
 public interface BookingService {
-    Booking createBooking(UUID organizerId, UUID roomId, CreateBookingRequest booking);
+    Booking createBooking(UUID organizerId, CreateBookingRequest booking);
 }

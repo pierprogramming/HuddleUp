@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Data
 @AllArgsConstructor
@@ -18,5 +19,6 @@ public class CreateBookingRequest {
     private LocalDateTime start;
     private LocalDateTime end;
     private String notes;
+    private UUID roomId;
     private List<String> attendeeEmails = new ArrayList<>();
 }

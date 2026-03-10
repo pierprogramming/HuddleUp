@@ -31,13 +31,13 @@ public class BookingServiceImpl implements BookingService {
     }
 
     @Override
-    public Booking createBooking(UUID organizerId, UUID roomId, CreateBookingRequest booking) {
+    public Booking createBooking(UUID organizerId, CreateBookingRequest booking) {
         User organizer = userRepository.findById(organizerId).orElseThrow(() -> new UserNotFoundException(
                 String.format("user with Id '%s' not found", organizerId)
         ));
 
-        Room room = roomRepository.findById(roomId).orElseThrow(() -> new RoomNotFoundException(
-                String.format("room with Id '%s' not found", roomId)
+        Room room = roomRepository.findById(booking.getRoomId()).orElseThrow(() -> new RoomNotFoundException(
+                String.format("room with Id '%s' not found", booking.getRoomId())
         ));
 
         List<User> attendees = userRepository.findByEmailIn(booking.getAttendeeEmails());

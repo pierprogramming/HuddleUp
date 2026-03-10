@@ -19,6 +19,9 @@ public class Room {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @Column(name = "number", nullable = false)
+    private String roomNumber;
+
     @Column(name = "size", nullable = false)
     @Enumerated(EnumType.STRING)
     private RoomSize size;
