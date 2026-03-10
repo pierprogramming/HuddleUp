@@ -1,6 +1,6 @@
 package com.huddleup.Filters;
 
-import com.huddleup.Model.User;
+import com.huddleup.Model.entities.User;
 import com.huddleup.Repository.UserRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

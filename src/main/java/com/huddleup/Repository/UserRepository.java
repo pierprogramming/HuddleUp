@@ -1,6 +1,6 @@
 package com.huddleup.Repository;
 
-import com.huddleup.Model.User;
+import com.huddleup.Model.entities.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

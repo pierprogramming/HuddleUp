@@ -1,4 +1,4 @@
-package com.huddleup.Model;
+package com.huddleup.Model.entities;
 
 import jakarta.persistence.Column;
 import org.springframework.data.annotation.CreatedDate;

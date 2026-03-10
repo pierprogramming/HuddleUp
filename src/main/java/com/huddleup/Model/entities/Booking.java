@@ -1,4 +1,4 @@
-package com.huddleup.Model;
+package com.huddleup.Model.entities;
 
 import com.huddleup.Enum.BookingStatus;
 import jakarta.persistence.*;
@@ -31,6 +31,15 @@ public class Booking {
     @Column(name = "end", nullable = false)
     private LocalDateTime end;
 
+    @Column(name = "title", nullable = false)
+    private String title;
+
+    @Column(name = "description")
+    private String description;
+
+    @Column(name = "notes")
+    private String notes;
+
     @Column(name = "status", nullable = false)
     @Enumerated(EnumType.STRING)
     private BookingStatus status;
@@ -58,11 +67,11 @@ public class Booking {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Booking booking = (Booking) o;
-        return Objects.equals(id, booking.id) && Objects.equals(start, booking.start) && Objects.equals(end, booking.end) && status == booking.status && Objects.equals(createdAt, booking.createdAt) && Objects.equals(updatedAt, booking.updatedAt);
+        return Objects.equals(id, booking.id) && Objects.equals(start, booking.start) && Objects.equals(end, booking.end) && Objects.equals(title, booking.title) && Objects.equals(description, booking.description) && Objects.equals(notes, booking.notes) && status == booking.status && Objects.equals(createdAt, booking.createdAt) && Objects.equals(updatedAt, booking.updatedAt);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, start, end, status, createdAt, updatedAt);
+        return Objects.hash(id, start, end, title, description, notes, status, createdAt, updatedAt);
     }
 }
