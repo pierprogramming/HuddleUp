@@ -40,7 +40,7 @@ public class BookingServiceImpl implements BookingService {
                 String.format("room with Id '%s' not found", booking.getRoomId())
         ));
 
-        List<User> attendees = userRepository.findByEmailIn(booking.getAttendeeEmails());
+        List<User> attendees = userRepository.findByEmailIn(booking.getAttendees());
 
         Booking newBooking = Booking.builder()
                 .start(booking.getStart())

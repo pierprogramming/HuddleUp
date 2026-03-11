@@ -1,14 +1,11 @@
 package com.huddleup.Model;
 
-import com.huddleup.Enum.BookingStatus;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Data
 @AllArgsConstructor
@@ -20,5 +17,5 @@ public class CreateBookingRequest {
     private LocalDateTime end;
     private String notes;
     private UUID roomId;
-    private List<String> attendeeEmails = new ArrayList<>();
+    private Set<String> attendees = new HashSet<>();
 }

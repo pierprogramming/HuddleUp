@@ -8,9 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Data
 @AllArgsConstructor
@@ -31,5 +29,5 @@ public class CreateBookingRequestDto {
     private String notes;
 
     @NotEmpty
-    private List<String> attendees = new ArrayList<>();
+    private Set<String> attendees = new HashSet<>();
 }

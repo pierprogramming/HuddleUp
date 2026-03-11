@@ -22,10 +22,10 @@ public class Booking {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "start", nullable = false)
+    @Column(name = "meeting_start", nullable = false)
     private LocalDateTime start;
 
-    @Column(name = "end", nullable = false)
+    @Column(name = "meeting_end", nullable = false)
     private LocalDateTime end;
 
     @Column(name = "title", nullable = false)

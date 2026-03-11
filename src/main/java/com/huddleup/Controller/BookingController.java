@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.UUID;
 
 @RestController
-@RequestMapping(params = "/api/v1/bookings")
+@RequestMapping(path = "/api/v1/bookings")
 public class BookingController {
     private final BookingMapper bookingMapper;
     private final BookingService bookingService;

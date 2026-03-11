@@ -11,7 +11,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 public class RoomDto {
-    private UUID roomId;
+    private UUID id;
     private String roomNumber;
     private RoomSize size;
 
