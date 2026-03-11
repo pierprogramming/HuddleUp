@@ -1,5 +1,6 @@
 package com.huddleup.Controller;
 
+import com.huddleup.Exceptions.RoomIsUnavailable;
 import com.huddleup.Exceptions.UserNotFoundException;
 import com.huddleup.Model.dtos.ErrorDto;
 import jakarta.validation.ConstraintViolationException;
@@ -25,8 +26,15 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorDto, HttpStatus.BAD_REQUEST);
     }
 
+    public ResponseEntity<ErrorDto> handleRoomIsUnavailableException(RoomIsUnavailable ex) {
+        log.error("Caught Exception", ex);
+        ErrorDto errorDto = new ErrorDto();
+        errorDto.setError("This room is unavailable.");
 
-            public ResponseEntity<ErrorDto> handleMethodArgumentNotValidException(
+        return new ResponseEntity<>(errorDto, HttpStatus.BAD_REQUEST);
+    }
+
+    public ResponseEntity<ErrorDto> handleMethodArgumentNotValidException(
             MethodArgumentNotValidException ex) {
         log.error("Caught MethodArgumentNotValidException", ex);
         ErrorDto errorDto = new ErrorDto();

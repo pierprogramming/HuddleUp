@@ -23,7 +23,8 @@ public class SecurityConfig {
             oauth2 delegation
             use custom filter after Bearer token auth filter
          */
-        http.authorizeHttpRequests(authorize -> authorize.anyRequest().authenticated())
+        http.authorizeHttpRequests(authorize ->
+                        authorize.requestMatchers("/api/v1/users/**").denyAll().anyRequest().authenticated()) // TODO - testing - delete the whole user crud later
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))

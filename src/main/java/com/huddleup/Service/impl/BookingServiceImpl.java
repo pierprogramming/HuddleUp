@@ -1,6 +1,8 @@
 package com.huddleup.Service.impl;
 
 import com.huddleup.Enum.BookingStatus;
+import com.huddleup.Enum.RoomStatus;
+import com.huddleup.Exceptions.RoomIsUnavailable;
 import com.huddleup.Exceptions.RoomNotFoundException;
 import com.huddleup.Exceptions.UserNotFoundException;
 import com.huddleup.Model.CreateBookingRequest;
@@ -40,6 +42,10 @@ public class BookingServiceImpl implements BookingService {
                 String.format("room with Id '%s' not found", booking.getRoomId())
         ));
 
+        if(room.getStatus() != RoomStatus.AVAILABLE) {
+            throw new RoomIsUnavailable();
+        }
+
         List<User> attendees = userRepository.findByEmailIn(booking.getAttendees());
 
         Booking newBooking = Booking.builder()
@@ -55,6 +61,7 @@ public class BookingServiceImpl implements BookingService {
                 .createdAt(LocalDateTime.now())
                 .updatedAt(LocalDateTime.now())
                 .build();
+        room.setStatus(RoomStatus.BOOKED);
 
         return bookingRepository.save(newBooking);
     }
